@@ -59,7 +59,7 @@
                 <h5 class="mb-0">
                     📍 <%= [listing.location, listing.city, listing.state, listing.country].filter(Boolean).join(', ') %>
                 </h5>
-                <span class="badge <%= listing.category === 'shared' ? 'text-bg-primary' : 'text-bg-secondary' %>">
+                <span class="badge <%= listing.category === 'shared' ? 'badge-conest' : 'badge-normal' %>">
                     <%= listing.category === 'shared' ? 'Co-Nest' : 'Normal' %>
                 </span>
             </div>
@@ -109,7 +109,7 @@
             <div class="d-flex flex-wrap gap-2 mb-3 mt-2">
                 <% for (let field of Object.keys(checklistLabels)) { %>
                     <% if (listing.sustainabilityChecklist && listing.sustainabilityChecklist[field]) { %>
-                        <span class="badge text-bg-success"><%= checklistLabels[field] %></span>
+                        <span class="badge badge-eco"><%= checklistLabels[field] %></span>
                     <% } %>
                 <% } %>
             </div>

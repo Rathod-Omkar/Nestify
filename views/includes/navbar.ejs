@@ -12,7 +12,7 @@
         <% } %>
         <% if (currUser && !currAdmin) { %>
           <a class="nav-link" href="/listings/my-listings">My Listings</a>
-          <a class="nav-link" href="/owner/bookings">Booking Requests</a>
+          <a class="nav-link" href="/my-bookings">My Bookings</a>
           <% } %>
             <% if (!currAdmin) { %>
               <a class="nav-link" href="/about">About us</a>
@@ -44,7 +44,7 @@
                   </h6>
                 </li>
                 <li><a class="dropdown-item" href="/profile/settings">Settings</a></li>
-                <li><a class="dropdown-item" href="/my-bookings">My Bookings</a></li>
+                <li><a class="dropdown-item" href="/owner/bookings">Booking Requests</a></li>
                 <li><a class="dropdown-item" href="/profile/pending-listings">Pending Listings</a></li>
                 <li>
                   <hr class="dropdown-divider">

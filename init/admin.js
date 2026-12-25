@@ -1,7 +1,9 @@
+require("dotenv").config();
+
 const mongoose = require("mongoose");
 const Admin = require("../models/admin.js");
 
-const Mongo_URL = "mongodb://localhost:27017/Nestify";
+const Mongo_URL = process.env.MONGO_URL || "mongodb://localhost:27017/Nestify";
 
 const adminData = {
     username: process.env.SUPER_ADMIN_USERNAME || "Super Admin",

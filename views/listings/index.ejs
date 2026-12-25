@@ -1,11 +1,11 @@
 <% layout("/layouts/boilerplate.ejs") %>
 
     <body>
-        <h1>All Listings</h1>
-
         <% const todayISO=new Date().toISOString().split("T")[0]; %>
 
-            <%- include("../includes/listing-filters.ejs", { todayISO }) %>
+            <div class="mt-4">
+                <%- include("../includes/listing-filters.ejs", { todayISO }) %>
+            </div>
 
                 <div class="row row-cols-lg-4 row-cols-md-2 row-cols-sm-1">
 
@@ -19,9 +19,7 @@
                                     <% const womenSafetyRating=listing.womenSafetyRating &&
                                         listing.womenSafetyRating.average ?
                                         Math.round(listing.womenSafetyRating.average) : 0; %>
-                                        <p class="card-text"><b>
-                                                <%= listing.title %>
-                                            </b> <br>
+                                        <p class="card-text"><span class="listing-card-title"><%= listing.title %></span>
                                             <span class="text-muted small">
                                                 <%= [listing.location, listing.city, listing.state,
                                                     listing.country].filter(Boolean).join(', ') %>
@@ -30,7 +28,7 @@
                                         <div class="listing-rating-lines">
                                             <% const isShared = listing.category === 'shared'; %>
                                             <span
-                                                class="badge <%= isShared ? 'text-bg-dark' : 'text-bg-light' %> me-1">
+                                                class="badge <%= isShared ? 'badge-conest' : 'badge-normal' %> me-1">
                                                     <%= isShared ? 'Co-Nest' : 'Normal' %>
                                             </span>
                                             <span>Women safety <span class="rating-stars">
@@ -46,7 +44,7 @@
                                             waterSavingFixtures: "Water Saving" }; %>
                                             <% for (let [key, label] of Object.entries(sustainLabels)) { %>
                                                 <% if (listing.sustainabilityChecklist[key]) { %>
-                                                    <span class="badge text-bg-success" style="font-size:0.65rem">
+                                                    <span class="badge badge-eco" style="font-size:0.65rem">
                                                         <%= label %>
                                                     </span>
                                                     <% } %>

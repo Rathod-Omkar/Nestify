@@ -43,7 +43,7 @@ async function signup(req, res) {
                 return res.status(400).render("users/signup.ejs", {error: "Could not log you in after signup."});
             }
 
-            res.redirect("/dashboard");
+            res.redirect("/listings");
         });
     } catch (err) {
         const error = err.name === "UserExistsError" || err.code === 11000 ? "Email already exists." : "Could not create your account.";
@@ -81,7 +81,7 @@ async function login(req, res) {
                 return res.status(401).render("users/login.ejs", {error: "Could not log you in."});
             }
 
-            res.redirect("/dashboard");
+            res.redirect("/listings");
         });
     });
 }

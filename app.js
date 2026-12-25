@@ -78,15 +78,14 @@ app.get("/", (req, res) => {
     }
 
     if (req.isAuthenticated()) {
-        return res.redirect("/dashboard");
+        return res.redirect("/listings");
     }
 
     res.redirect("/signup");
 });
 
 app.get("/dashboard", (req, res) => {
-    if (!req.isAuthenticated()) return res.redirect("/login");
-    res.render("dashboard.ejs");
+    res.redirect("/listings");
 });
 
 app.get("/my-listings", (req, res) => {

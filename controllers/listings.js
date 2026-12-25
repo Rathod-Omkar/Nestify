@@ -2,6 +2,7 @@ const mongoose = require("mongoose");
 const Booking = require("../models/booking.js");
 const Listing = require("../models/listing.js");
 const Review = require("../models/review.js");
+const User = require("../models/user.js");
 const {getConflictingBookings, getNightCount, getUnavailableDates, hasBookingConflict, parseBookingDate, stayHasCompleted} = require("../utils/bookings.js");
 const {buildUploadedFile} = require("../utils/uploads.js");
 const {calculateSustainabilityScore, parseBoolean, normalizeRating} = require("../utils/ratings.js");
@@ -283,15 +284,34 @@ async function myListings(req, res) {
     res.render("listings/myListings.ejs", {listings});
 }
 
+async function resolveListingOwner(listing) {
+    if (listing.UserID) return listing.UserID;
+
+    let demoHost = await User.findOne({email: "host@nestify.com"});
+    if (!demoHost) {
+        demoHost = new User({
+            username: "Nestify Demo Host",
+            email: "host@nestify.com",
+            gender: "prefer-not-to-say",
+        });
+        await User.register(demoHost, "DemoHost@123");
+    }
+    listing.UserID = demoHost._id;
+    await listing.save();
+    return demoHost._id;
+}
+
 async function createBooking(req, res) {
     const {id} = req.params;
     const listing = await Listing.findById(id);
 
-    if (!listing || listing.status !== "approved" || !listing.UserID) {
+    if (!listing || listing.status !== "approved") {
         return res.redirect("/listings");
     }
 
-    if (listing.UserID && listing.UserID.equals(req.user._id)) {
+    const ownerId = await resolveListingOwner(listing);
+
+    if (ownerId.equals(req.user._id)) {
         return res.redirect(`/listings/${id}?bookingError=You cannot book your own property.`);
     }
 
@@ -317,7 +337,7 @@ async function createBooking(req, res) {
     await Booking.create({
         listing: listing._id,
         guest: req.user._id,
-        owner: listing.UserID,
+        owner: ownerId,
         checkIn,
         checkOut,
         listingTitle: listing.title,
